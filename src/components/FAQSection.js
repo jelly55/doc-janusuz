@@ -60,54 +60,54 @@ const FAQSection = () => {
   };
 
   return (
-    <section className="bg-white py-32 relative overflow-hidden">
-      <div className="w-full mx-auto px-12 lg:px-16 xl:px-20 2xl:px-24 relative z-10 max-w-7xl">
+    <section className="faq-section">
+      <div className="faq-container">
         {/* Header */}
-        <div className="text-center mb-24">
-          <div className="inline-flex items-center gap-3 bg-blue-50 text-blue-600 px-6 py-3 rounded-full text-lg font-medium mb-12 border border-blue-200">
+        <div className="faq-header">
+          <div className="faq-badge">
             FAQ
           </div>
 
-          <h1 className="text-5xl lg:text-7xl font-bold text-black mb-8 leading-tight">
-            Najczęstsze pytania
+          <h1 className="faq-title">
+            <span style={{ color: '#2563eb' }}>Najczęstsze</span> pytania
           </h1>
 
-          <p className="text-xl lg:text-2xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+          <p className="faq-description">
             Znajdź odpowiedzi na swoje wątpliwości
           </p>
         </div>
 
         {/* FAQ Items */}
-        <div className="space-y-6">
+        <div className="faq-list">
           {faqData.map((faq, index) => (
             <div
               key={index}
-              className="border-2 border-gray-200 rounded-3xl bg-white overflow-hidden shadow-lg hover:shadow-xl transition-shadow"
+              className="faq-item"
             >
               <button
                 onClick={() => toggleFaq(index)}
-                className="flex w-full items-center justify-between p-10 text-left hover:bg-gray-50 transition-colors"
+                className="faq-button"
               >
-                <span className="text-gray-900 font-semibold text-lg lg:text-xl pr-6 leading-relaxed">
+                <span className="faq-question">
                   {faq.question}
                 </span>
-                <div className="flex-shrink-0">
+                <div className="faq-icon-container">
                   {expandedFaq === index ? (
-                    <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center shadow-lg">
-                      <Minus className="w-6 h-6 text-white" />
+                    <div className="faq-icon expanded">
+                      <Minus className="icon" />
                     </div>
                   ) : (
-                    <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center shadow-lg hover:bg-blue-700 transition-colors">
-                      <Plus className="w-6 h-6 text-white" />
+                    <div className="faq-icon collapsed">
+                      <Plus className="icon" />
                     </div>
                   )}
                 </div>
               </button>
 
               {expandedFaq === index && (
-                <div className="px-10 pb-10">
-                  <div className="pt-6 border-t-2 border-gray-100">
-                    <div className="text-gray-700 text-lg lg:text-xl leading-relaxed whitespace-pre-line">
+                <div className="faq-answer-container">
+                  <div className="faq-answer-content">
+                    <div className="faq-answer">
                       {faq.answer}
                     </div>
                   </div>
@@ -117,6 +117,391 @@ const FAQSection = () => {
           ))}
         </div>
       </div>
+
+      <style jsx>{`
+        .faq-section {
+          background-color: white;
+          padding: 48px 24px;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .faq-container {
+          width: 100%;
+          margin: 0 auto;
+          max-width: 1800px;
+          position: relative;
+          z-index: 10;
+        }
+
+        .faq-header {
+          text-align: center;
+          margin-bottom: 80px;
+        }
+
+        .faq-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 12px;
+          background-color: #eff6ff;
+          color: #2563eb;
+          padding: 8px 16px;
+          border-radius: 9999px;
+          font-size: 14px;
+          font-weight: 500;
+          margin-bottom: 32px;
+          border: 1px solid #dbeafe;
+          width: fit-content;
+        }
+
+        .faq-title {
+          font-size: 56px;
+          font-weight: bold;
+          color: #111827;
+          margin-bottom: 32px;
+          line-height: 1.1;
+        }
+
+        .faq-description {
+          font-size: 20px;
+          color: #4b5563;
+          max-width: 800px;
+          margin: 0 auto;
+          line-height: 1.6;
+        }
+
+        .faq-list {
+          display: flex;
+          flex-direction: column;
+          gap: 24px;
+          max-width: 1400px;
+          margin: 0 auto;
+        }
+
+        .faq-item {
+          border: 2px solid #dbeafe;
+          border-radius: 16px;
+          background-color: white;
+          overflow: hidden;
+          box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+          transition: all 0.2s;
+        }
+
+        .faq-item:hover {
+          box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+          border-color: #2563eb;
+        }
+
+        .faq-button {
+          display: flex;
+          width: 100%;
+          align-items: center;
+          justify-content: space-between;
+          padding: 40px;
+          text-align: left;
+          background: none;
+          border: none;
+          cursor: pointer;
+          transition: background-color 0.2s;
+        }
+
+        .faq-button:hover {
+          background-color: #f9fafb;
+        }
+
+        .faq-question {
+          color: #111827;
+          font-weight: 600;
+          font-size: 20px;
+          padding-right: 24px;
+          line-height: 1.4;
+        }
+
+        .faq-icon-container {
+          flex-shrink: 0;
+        }
+
+        .faq-icon {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+          transition: all 0.2s;
+        }
+
+        .expanded {
+          background-color: #2563eb;
+        }
+
+        .collapsed {
+          background-color: #2563eb;
+        }
+
+        .collapsed:hover {
+          background-color: #1d4ed8;
+        }
+
+        .icon {
+          width: 24px;
+          height: 24px;
+          color: white;
+        }
+
+        .faq-answer-container {
+          padding: 0 40px 40px;
+        }
+
+        .faq-answer-content {
+          padding-top: 24px;
+          border-top: 2px solid #e5e7eb;
+        }
+
+        .faq-answer {
+          color: #374151;
+          font-size: 18px;
+          line-height: 1.6;
+          white-space: pre-line;
+        }
+
+        /* Large desktop screens */
+        @media (max-width: 1400px) {
+          .faq-container {
+            max-width: 1200px;
+            padding: 0 40px;
+          }
+
+          .faq-title {
+            font-size: 48px;
+          }
+
+          .faq-list {
+            max-width: 1000px;
+          }
+        }
+
+        /* Large tablets */
+        @media (max-width: 1200px) {
+          .faq-title {
+            font-size: 44px;
+          }
+
+          .faq-description {
+            font-size: 18px;
+          }
+
+          .faq-question {
+            font-size: 18px;
+          }
+
+          .faq-answer {
+            font-size: 17px;
+          }
+        }
+
+        /* Tablets */
+        @media (max-width: 1024px) {
+          .faq-section {
+            padding: 32px 20px;
+          }
+
+          .faq-header {
+            margin-bottom: 48px;
+          }
+
+          .faq-title {
+            font-size: 38px;
+            line-height: 1.2;
+          }
+
+          .faq-description {
+            font-size: 17px;
+          }
+
+          .faq-button {
+            padding: 32px;
+          }
+
+          .faq-answer-container {
+            padding: 0 32px 32px;
+          }
+
+          .faq-question {
+            font-size: 18px;
+          }
+
+          .faq-answer {
+            font-size: 16px;
+          }
+        }
+
+        /* Small tablets */
+        @media (max-width: 768px) {
+          .faq-section {
+            padding: 24px 16px;
+          }
+
+          .faq-header {
+            margin-bottom: 40px;
+          }
+
+          .faq-title {
+            font-size: 32px;
+          }
+
+          .faq-description {
+            font-size: 16px;
+          }
+
+          .faq-button {
+            padding: 28px;
+          }
+
+          .faq-answer-container {
+            padding: 0 28px 28px;
+          }
+
+          .faq-question {
+            font-size: 16px;
+            padding-right: 16px;
+          }
+
+          .faq-answer {
+            font-size: 15px;
+          }
+
+          .faq-icon {
+            width: 36px;
+            height: 36px;
+          }
+
+          .icon {
+            width: 20px;
+            height: 20px;
+          }
+        }
+
+        /* Large phones */
+        @media (max-width: 640px) {
+          .faq-title {
+            font-size: 28px;
+            line-height: 1.3;
+          }
+
+          .faq-description {
+            font-size: 15px;
+          }
+
+          .faq-question {
+            font-size: 15px;
+          }
+
+          .faq-answer {
+            font-size: 14px;
+          }
+        }
+
+        /* Small phones */
+        @media (max-width: 480px) {
+          .faq-section {
+            padding: 20px 12px;
+          }
+
+          .faq-header {
+            margin-bottom: 32px;
+          }
+
+          .faq-title {
+            font-size: 24px;
+          }
+
+          .faq-description {
+            font-size: 14px;
+          }
+
+          .faq-badge {
+            font-size: 13px;
+            padding: 6px 12px;
+            gap: 8px;
+          }
+
+          .faq-list {
+            gap: 20px;
+          }
+
+          .faq-button {
+            padding: 24px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+          }
+
+          .faq-answer-container {
+            padding: 0 24px 24px;
+          }
+
+          .faq-answer-content {
+            padding-top: 16px;
+          }
+
+          .faq-question {
+            font-size: 14px;
+            padding-right: 0;
+            line-height: 1.5;
+          }
+
+          .faq-answer {
+            font-size: 13px;
+          }
+
+          .faq-icon-container {
+            align-self: flex-end;
+          }
+
+          .faq-icon {
+            width: 32px;
+            height: 32px;
+          }
+
+          .icon {
+            width: 18px;
+            height: 18px;
+          }
+        }
+
+        /* Extra small phones */
+        @media (max-width: 360px) {
+          .faq-section {
+            padding: 16px 8px;
+          }
+
+          .faq-title {
+            font-size: 20px;
+          }
+
+          .faq-description {
+            font-size: 13px;
+          }
+
+          .faq-button {
+            padding: 20px;
+          }
+
+          .faq-answer-container {
+            padding: 0 20px 20px;
+          }
+
+          .faq-question {
+            font-size: 13px;
+          }
+
+          .faq-answer {
+            font-size: 12px;
+          }
+        }
+      `}</style>
     </section>
   );
 };

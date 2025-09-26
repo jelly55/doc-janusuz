@@ -76,54 +76,24 @@ const CataractTest = () => {
   const stepContent = getStepContent();
 
   return (
-    <section style={{
-      backgroundColor: '#E5E7EB',
-      minHeight: '100vh',
-      padding: '100px 40px',
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-      position: 'relative',
-      backgroundImage: `
-        linear-gradient(90deg, #D1D5DB 1px, transparent 1px),
-        linear-gradient(180deg, #D1D5DB 1px, transparent 1px),
-        radial-gradient(ellipse at top right, transparent 20%, #E5E7EB 70%),
-        radial-gradient(ellipse at bottom left, transparent 20%, #E5E7EB 70%)
-      `,
-      backgroundSize: '80px 80px, 80px 80px, 100% 100%, 100% 100%'
-    }}>
+    <section id="CataractTest" className="cataract-section">
       {/* Pagination */}
-      <div style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: '20px',
-        marginBottom: '100px'
-      }}>
+      <div className="pagination-container">
         {[1, 2, 3, 4, 5, 6, 7, 8].map((num, index) => (
           <React.Fragment key={num}>
             {index > 0 && (
-              <div style={{
-                width: '100px',
-                height: '4px',
-                backgroundColor: '#D1D5DB'
-              }} />
+              <div className="pagination-line" />
             )}
             <button
               onClick={() => handleStepClick(num)}
+              className="pagination-button"
               style={{
                 width: num === 1 ? '36px' : '52px',
                 height: num === 1 ? '36px' : '52px',
                 backgroundColor: 
                   num < currentStep ? '#10B981' : 
-                  num === currentStep ? '#3B82F6' : '#F3F4F6',
+                  num === currentStep ? '#2563eb' : '#F3F4F6',
                 borderRadius: num === 1 ? '50%' : '16px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                border: 'none',
-                cursor: 'pointer',
-                transition: 'all 0.2s'
               }}
               onMouseOver={(e) => {
                 if (num !== currentStep && num >= currentStep) {
@@ -137,11 +107,10 @@ const CataractTest = () => {
                 }
               }}
             >
-              <span style={{
+              <span className="pagination-number" style={{
                 color: num < currentStep ? 'white' : 
                        num === currentStep ? 'white' : '#6B7280',
                 fontSize: num === 1 ? '16px' : '20px',
-                fontWeight: 'bold'
               }}>
                 {num === 1 && num < currentStep ? '✓' : num}
               </span>
@@ -151,64 +120,28 @@ const CataractTest = () => {
       </div>
 
       {/* Main Card */}
-      <div style={{
-        backgroundColor: '#ffffff',
-        borderRadius: '32px',
-        padding: '80px',
-        maxWidth: '900px',
-        width: '100%',
-        boxShadow: '0 20px 40px -3px rgba(0, 0, 0, 0.1)',
-        position: 'relative'
-      }}>
+      <div className="main-card">
         {/* Badge */}
-        <div style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '16px',
-          backgroundColor: '#EFF6FF',
-          color: '#2563EB',
-          padding: '16px 32px',
-          borderRadius: '40px',
-          fontSize: '18px',
-          fontWeight: '500',
-          marginBottom: '40px',
-          border: '1px solid #DBEAFE'
-        }}>
-          <Star style={{ width: '24px', height: '24px', color: '#2563EB' }} />
+        <div className="test-badge">
+          <Star style={{ width: '16px', height: '16px' }} />
           Test na zaćmę
         </div>
 
         {/* Title */}
-        <h1 style={{
-          fontSize: '52px',
-          fontWeight: 'bold',
-          color: '#111827',
-          marginBottom: '16px',
-          lineHeight: '1.2'
-        }}>
-          Zrób test na zaćmę!
+        <h1 className="test-title">
+          Zrób <span style={{ color: '#2563eb' }}>test na zaćmę!</span>
         </h1>
 
         {/* Subtitle */}
-        <p style={{
-          fontSize: '22px',
-          color: '#6B7280',
-          marginBottom: '60px'
-        }}>
+        <p className="test-subtitle">
           dr hab. n. med. Janusz Skrzypecki - chirurg zaćmy
         </p>
 
         {/* Content Area */}
-        <div style={{ marginBottom: '60px' }}>
+        <div className="content-area">
           {stepContent.isAgeInput ? (
             <div>
-              <label style={{
-                display: 'block',
-                fontSize: '22px',
-                fontWeight: '600',
-                color: '#374151',
-                marginBottom: '16px'
-              }}>
+              <label className="age-label">
                 {stepContent.title}
               </label>
               
@@ -217,58 +150,20 @@ const CataractTest = () => {
                 value={age}
                 onChange={(e) => setAge(e.target.value)}
                 placeholder="Age i.e 12"
-                style={{
-                  width: '100%',
-                  padding: '24px 28px',
-                  border: '2px solid #D1D5DB',
-                  borderRadius: '16px',
-                  fontSize: '20px',
-                  outline: 'none',
-                  transition: 'border-color 0.2s',
-                  backgroundColor: '#ffffff'
-                }}
-                onFocus={(e) => e.target.style.borderColor = '#3B82F6'}
-                onBlur={(e) => e.target.style.borderColor = '#D1D5DB'}
+                className="age-input"
+                onFocus={(e) => e.target.style.borderColor = '#2563eb'}
+                onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
               />
             </div>
           ) : (
-            <div style={{
-              backgroundColor: '#F9FAFB',
-              borderRadius: '20px',
-              padding: '50px',
-              textAlign: 'center',
-              minHeight: '250px',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center'
-            }}>
-              <div style={{
-                width: '80px',
-                height: '80px',
-                backgroundColor: '#3B82F6',
-                borderRadius: '50%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                marginBottom: '30px'
-              }}>
-                <Eye style={{ width: '36px', height: '36px', color: 'white' }} />
+            <div className="step-content">
+              <div className="step-icon">
+                <Eye style={{ width: '24px', height: '24px', color: 'white' }} />
               </div>
-              <h2 style={{
-                fontSize: '28px',
-                fontWeight: '600',
-                color: '#111827',
-                marginBottom: '20px'
-              }}>
+              <h2 className="step-title">
                 {stepContent.title}
               </h2>
-              <p style={{
-                fontSize: '18px',
-                color: '#6B7280',
-                lineHeight: '1.6',
-                maxWidth: '500px'
-              }}>
+              <p className="step-description">
                 {stepContent.content}
               </p>
             </div>
@@ -276,36 +171,24 @@ const CataractTest = () => {
         </div>
 
         {/* Navigation */}
-        <div style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center'
-        }}>
+        <div className="navigation">
           <button 
             onClick={handlePrevious}
             disabled={currentStep === 1}
+            className="nav-button prev-button"
             style={{
-              backgroundColor: currentStep === 1 ? '#F3F4F6' : '#E5E7EB',
+              backgroundColor: currentStep === 1 ? '#F3F4F6' : '#e5e7eb',
               color: currentStep === 1 ? '#9CA3AF' : '#374151',
-              padding: '16px 32px',
-              borderRadius: '16px',
-              border: 'none',
-              fontSize: '18px',
-              fontWeight: '600',
               cursor: currentStep === 1 ? 'not-allowed' : 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '12px',
-              transition: 'background-color 0.2s'
             }}
             onMouseOver={(e) => {
               if (currentStep !== 1) {
-                e.target.style.backgroundColor = '#D1D5DB';
+                e.target.style.backgroundColor = '#d1d5db';
               }
             }}
             onMouseOut={(e) => {
               if (currentStep !== 1) {
-                e.target.style.backgroundColor = '#E5E7EB';
+                e.target.style.backgroundColor = '#e5e7eb';
               }
             }}
           >
@@ -313,49 +196,520 @@ const CataractTest = () => {
             Poprzedni
           </button>
 
-          <div style={{
-            fontSize: '16px',
-            color: '#6B7280',
-            fontWeight: '500'
-          }}>
+          <div className="step-indicator">
             {currentStep} z {totalSteps}
           </div>
 
           <button 
             onClick={handleNext}
             disabled={currentStep === totalSteps}
+            className="nav-button next-button"
             style={{
-              backgroundColor: currentStep === totalSteps ? '#F3F4F6' : '#3B82F6',
+              backgroundColor: currentStep === totalSteps ? '#F3F4F6' : '#2563eb',
               color: currentStep === totalSteps ? '#9CA3AF' : 'white',
-              padding: '20px 40px',
-              borderRadius: '16px',
-              border: 'none',
-              fontSize: '20px',
-              fontWeight: '600',
               cursor: currentStep === totalSteps ? 'not-allowed' : 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '16px',
-              transition: 'background-color 0.2s'
             }}
             onMouseOver={(e) => {
               if (currentStep !== totalSteps) {
-                e.target.style.backgroundColor = '#2563EB';
+                e.target.style.backgroundColor = '#1d4ed8';
               }
             }}
             onMouseOut={(e) => {
               if (currentStep !== totalSteps) {
-                e.target.style.backgroundColor = '#3B82F6';
+                e.target.style.backgroundColor = '#2563eb';
               }
             }}
           >
             Następne
-            <ArrowRight style={{ width: '24px', height: '24px' }} />
+            <ArrowRight style={{ width: '20px', height: '20px' }} />
           </button>
         </div>
       </div>
 
+      <style jsx>{`
+        .cataract-section {
+          background-color: #e5e7eb;
+          min-height: 100vh;
+          padding: 48px 24px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          position: relative;
+          background-image: 
+            linear-gradient(90deg, #d1d5db 1px, transparent 1px),
+            linear-gradient(180deg, #d1d5db 1px, transparent 1px),
+            radial-gradient(ellipse at top right, transparent 20%, #e5e7eb 70%),
+            radial-gradient(ellipse at bottom left, transparent 20%, #e5e7eb 70%);
+          background-size: 80px 80px, 80px 80px, 100% 100%, 100% 100%;
+        }
 
+        .pagination-container {
+          display: flex;
+          align-items: center;
+          gap: 20px;
+          margin-bottom: 80px;
+        }
+
+        .pagination-line {
+          width: 100px;
+          height: 4px;
+          background-color: #d1d5db;
+        }
+
+        .pagination-button {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border: none;
+          cursor: pointer;
+          transition: all 0.2s;
+        }
+
+        .pagination-number {
+          font-weight: bold;
+        }
+
+        .main-card {
+          background-color: #ffffff;
+          border-radius: 32px;
+          padding: 80px;
+          max-width: 900px;
+          width: 100%;
+          box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+          position: relative;
+        }
+
+        .test-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 12px;
+          background-color: #eff6ff;
+          color: #2563eb;
+          padding: 8px 16px;
+          border-radius: 9999px;
+          font-size: 14px;
+          font-weight: 500;
+          margin-bottom: 32px;
+          border: 1px solid #dbeafe;
+          width: fit-content;
+        }
+
+        .test-title {
+          font-size: 56px;
+          font-weight: bold;
+          color: #111827;
+          margin-bottom: 24px;
+          line-height: 1.1;
+        }
+
+        .test-subtitle {
+          font-size: 20px;
+          color: #4b5563;
+          margin-bottom: 60px;
+          line-height: 1.6;
+        }
+
+        .content-area {
+          margin-bottom: 60px;
+        }
+
+        .age-label {
+          display: block;
+          font-size: 32px;
+          font-weight: 600;
+          color: #2563eb;
+          margin-bottom: 24px;
+        }
+
+        .age-input {
+          width: 100%;
+          padding: 24px 28px;
+          border: 2px solid #d1d5db;
+          border-radius: 16px;
+          font-size: 20px;
+          outline: none;
+          transition: border-color 0.2s;
+          background-color: #ffffff;
+        }
+
+        .step-content {
+          background-color: #f9fafb;
+          border-radius: 16px;
+          padding: 50px;
+          text-align: center;
+          min-height: 250px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .step-icon {
+          width: 80px;
+          height: 80px;
+          background-color: #2563eb;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-bottom: 32px;
+        }
+
+        .step-title {
+          font-size: 32px;
+          font-weight: 600;
+          color: #111827;
+          margin-bottom: 24px;
+          line-height: 1.2;
+        }
+
+        .step-description {
+          font-size: 18px;
+          color: #4b5563;
+          line-height: 1.6;
+          max-width: 500px;
+          margin: 0;
+        }
+
+        .navigation {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
+
+        .nav-button {
+          padding: 16px 32px;
+          border-radius: 8px;
+          border: none;
+          font-size: 16px;
+          font-weight: 600;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          transition: background-color 0.2s;
+        }
+
+        .next-button {
+          padding: 16px 32px;
+          font-size: 16px;
+        }
+
+        .step-indicator {
+          font-size: 16px;
+          color: #6b7280;
+          font-weight: 500;
+        }
+
+        /* Large desktop screens */
+        @media (max-width: 1400px) {
+          .main-card {
+            max-width: 800px;
+            padding: 60px;
+          }
+
+          .test-title {
+            font-size: 48px;
+          }
+
+          .step-title {
+            font-size: 28px;
+          }
+
+          .age-label {
+            font-size: 28px;
+          }
+        }
+
+        /* Large tablets */
+        @media (max-width: 1200px) {
+          .test-title {
+            font-size: 44px;
+          }
+
+          .test-subtitle {
+            font-size: 18px;
+          }
+
+          .step-title {
+            font-size: 26px;
+          }
+
+          .step-description {
+            font-size: 17px;
+          }
+
+          .age-label {
+            font-size: 26px;
+          }
+        }
+
+        /* Tablets */
+        @media (max-width: 1024px) {
+          .cataract-section {
+            padding: 32px 20px;
+          }
+
+          .pagination-container {
+            margin-bottom: 48px;
+          }
+
+          .main-card {
+            padding: 40px;
+            max-width: 700px;
+          }
+
+          .test-title {
+            font-size: 38px;
+            line-height: 1.2;
+          }
+
+          .test-subtitle {
+            font-size: 17px;
+            margin-bottom: 40px;
+          }
+
+          .step-title {
+            font-size: 24px;
+          }
+
+          .step-description {
+            font-size: 16px;
+          }
+
+          .age-label {
+            font-size: 24px;
+          }
+
+          .step-content {
+            padding: 40px;
+            min-height: 200px;
+          }
+
+          .step-icon {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 24px;
+          }
+
+          .pagination-line {
+            width: 60px;
+          }
+
+          .pagination-container {
+            gap: 15px;
+          }
+        }
+
+        /* Small tablets */
+        @media (max-width: 768px) {
+          .cataract-section {
+            padding: 24px 16px;
+          }
+
+          .main-card {
+            padding: 32px;
+            max-width: 600px;
+          }
+
+          .test-title {
+            font-size: 32px;
+          }
+
+          .test-subtitle {
+            font-size: 16px;
+          }
+
+          .step-title {
+            font-size: 22px;
+          }
+
+          .step-description {
+            font-size: 15px;
+          }
+
+          .age-label {
+            font-size: 22px;
+          }
+
+          .age-input {
+            padding: 20px 24px;
+            font-size: 18px;
+          }
+
+          .step-content {
+            padding: 32px;
+            min-height: 180px;
+          }
+
+          .navigation {
+            flex-direction: column;
+            gap: 16px;
+          }
+
+          .nav-button {
+            width: 100%;
+            justify-content: center;
+          }
+
+          .step-indicator {
+            order: -1;
+          }
+        }
+
+        /* Large phones */
+        @media (max-width: 640px) {
+          .test-title {
+            font-size: 28px;
+            line-height: 1.3;
+          }
+
+          .test-subtitle {
+            font-size: 15px;
+          }
+
+          .step-title {
+            font-size: 20px;
+          }
+
+          .step-description {
+            font-size: 14px;
+          }
+
+          .age-label {
+            font-size: 20px;
+          }
+
+          .pagination-container {
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+          }
+
+          .pagination-line {
+            display: none;
+          }
+        }
+
+        /* Small phones */
+        @media (max-width: 480px) {
+          .cataract-section {
+            padding: 20px 12px;
+          }
+
+          .main-card {
+            padding: 24px;
+            border-radius: 20px;
+          }
+
+          .test-title {
+            font-size: 24px;
+          }
+
+          .test-subtitle {
+            font-size: 14px;
+            margin-bottom: 40px;
+          }
+
+          .test-badge {
+            font-size: 13px;
+            padding: 6px 12px;
+            gap: 8px;
+          }
+
+          .step-title {
+            font-size: 18px;
+          }
+
+          .step-description {
+            font-size: 13px;
+          }
+
+          .age-label {
+            font-size: 18px;
+            margin-bottom: 16px;
+          }
+
+          .age-input {
+            padding: 16px 20px;
+            font-size: 16px;
+          }
+
+          .step-content {
+            padding: 24px;
+            min-height: 150px;
+          }
+
+          .step-icon {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 16px;
+          }
+
+          .nav-button {
+            padding: 12px 24px;
+            font-size: 14px;
+          }
+
+          .step-indicator {
+            font-size: 14px;
+          }
+
+          .pagination-button {
+            width: 40px !important;
+            height: 40px !important;
+          }
+
+          .pagination-number {
+            font-size: 14px !important;
+          }
+        }
+
+        /* Extra small phones */
+        @media (max-width: 360px) {
+          .cataract-section {
+            padding: 16px 8px;
+          }
+
+          .main-card {
+            padding: 20px;
+          }
+
+          .test-title {
+            font-size: 20px;
+          }
+
+          .test-subtitle {
+            font-size: 13px;
+          }
+
+          .step-title {
+            font-size: 16px;
+          }
+
+          .step-description {
+            font-size: 12px;
+          }
+
+          .age-label {
+            font-size: 16px;
+          }
+
+          .age-input {
+            padding: 14px 16px;
+            font-size: 14px;
+          }
+
+          .step-content {
+            padding: 20px;
+          }
+
+          .nav-button {
+            padding: 10px 20px;
+            font-size: 13px;
+          }
+        }
+      `}</style>
     </section>
   );
 };
